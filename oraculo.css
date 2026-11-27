@@ -923,3 +923,204 @@ h1 {
   border-color: rgba(217, 164, 65, 0.28);
   color: #d9a441;
 }
+
+/* ===== Mapa global de incidentes ===== */
+.map-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-top: 16px;
+  background: rgba(2, 6, 6, 0.7);
+  border: 1px solid rgba(217, 164, 65, 0.18);
+}
+
+.world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-dots {
+  fill: none;
+  stroke: rgba(217, 164, 65, 0.34);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.map-marker {
+  --mk: #f0c46a;
+  cursor: pointer;
+}
+
+.map-marker.m-escalated { --mk: #ff5f56; }
+.map-marker.m-pending { --mk: #ffb347; }
+.map-marker.m-watch { --mk: #f0c46a; }
+.map-marker.m-closed { --mk: rgba(217, 164, 65, 0.6); }
+
+.marker-hit {
+  fill: transparent;
+}
+
+.marker-core {
+  fill: var(--mk);
+  stroke: none;
+}
+
+.map-marker.approx .marker-core {
+  fill: rgba(2, 6, 6, 0.9);
+  stroke: var(--mk);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 1.6;
+}
+
+.marker-ring {
+  fill: none;
+  stroke: var(--mk);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: markerPulse 2.6s ease-out infinite;
+}
+
+.map-marker.m-pending .marker-ring {
+  animation-duration: 1.4s;
+}
+
+.map-marker.m-closed .marker-ring {
+  animation: none;
+  opacity: 0;
+}
+
+.map-marker:hover .marker-core {
+  filter: drop-shadow(0 0 4px var(--mk));
+}
+
+@keyframes markerPulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+.map-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -40px;
+  height: 40px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(240, 196, 106, 0.1), transparent);
+  animation: mapScan 7s linear infinite;
+}
+
+@keyframes mapScan {
+  0% { top: -40px; }
+  100% { top: 100%; }
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -135%);
+  padding: 8px 10px;
+  background: rgba(3, 8, 9, 0.96);
+  border: 1px solid rgba(217, 164, 65, 0.55);
+  color: #f0c46a;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.map-tooltip.visible {
+  opacity: 1;
+}
+
+.map-tooltip em {
+  color: rgba(217, 164, 65, 0.85);
+  font-style: normal;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(217, 164, 65, 0.75);
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lg {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lg-escalated { background: #ff5f56; }
+.lg-pending { background: #ffb347; }
+.lg-watch { background: #f0c46a; }
+.lg-closed { background: rgba(217, 164, 65, 0.6); }
+.lg-approx { border: 1px dashed #f0c46a; }
+
+/* ===== Atmosfera viva ===== */
+.sound-toggle {
+  margin-top: 4px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid rgba(217, 164, 65, 0.35);
+  color: #d9a441;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.sound-toggle:hover {
+  background: rgba(217, 164, 65, 0.12);
+  color: #f0c46a;
+}
+
+.mini-panel.warning {
+  animation: alertPulse 2.8s ease-in-out infinite;
+}
+
+.mini-panel.warning h3::before {
+  content: "\25CF  ";
+  color: #ff5f56;
+  animation: alertBlink 1.2s steps(2, start) infinite;
+}
+
+@keyframes alertPulse {
+  0%, 100% { border-color: rgba(255, 95, 86, 0.35); box-shadow: 0 0 0 rgba(255, 95, 86, 0); }
+  50% { border-color: rgba(255, 95, 86, 0.85); box-shadow: 0 0 14px rgba(255, 95, 86, 0.22); }
+}
+
+@keyframes alertBlink {
+  to { visibility: hidden; }
+}
+
+.feed-new {
+  animation: feedIn 0.7s ease;
+}
+
+@keyframes feedIn {
+  0% { opacity: 0; transform: translateY(-6px); color: #f0c46a; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-ring,
+  .map-scan,
+  .mini-panel.warning,
+  .mini-panel.warning h3::before,
+  .feed-new {
+    animation: none;
+  }
+}

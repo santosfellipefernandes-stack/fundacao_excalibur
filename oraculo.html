@@ -22,6 +22,8 @@
         <span id="agentCode">CÓDIGO: --</span>
         <span id="agentLevel">NÍVEL: --</span>
         <span>STATUS: ONLINE</span>
+        <span id="systemClock">HORA: --:--:--</span>
+        <button class="sound-toggle" id="soundToggle" type="button">SOM: DESLIGADO</button>
       </div>
     </header>
 
@@ -111,7 +113,7 @@
           <p><span>Suporte Remoto</span> Disponível.</p>
         </section>
 
-        <section class="mini-panel">
+        <section class="mini-panel" id="activityFeed">
           <h3>Atividade Recente</h3>
           <p>09:42 // Relatório recebido.</p>
           <p>09:17 // Arquivo atualizado.</p>
@@ -226,7 +228,7 @@
 
     </div>
   </div>
-    <div class="modal-overlay" id="artifactModal">
+  <div class="modal-overlay" id="artifactModal">
     <div class="mission-modal">
 
       <div class="modal-header">
