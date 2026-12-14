@@ -311,18 +311,10 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {
       code: "EXC-DOS-0008",
-      title: "Iluminatti",
-      type: "ORGANIZAÇÃO",
-      status: "HOSTIL",
-      summary: "Conspiração de abrangência internacional que busca uma nova ordem mundial por meios paranormais. Principal adversária institucional da Fundação Excalibur.",
-      linked: ""
-    },
-    {
-      code: "EXC-DOS-0009",
       title: "Chroma Importação e Pigmentos Ltda.",
       type: "ORGANIZAÇÃO",
       status: "EM INVESTIGAÇÃO",
-      summary: "Empresa de fachada identificada na cadeia de distribuição do material pigmentado associado à operação Vernissage. Suspeita de vínculo com a Iluminatti ainda não confirmada oficialmente.",
+      summary: "Empresa de fachada identificada na cadeia de distribuição do material pigmentado associado à operação Vernissage. Os verdadeiros responsáveis pela empresa permanecem desconhecidos.",
       linked: "EXC-INC-0811"
     }
   ];
@@ -335,7 +327,7 @@ document.addEventListener("DOMContentLoaded", function () {
       status: "EM CUSTÓDIA",
       risk: "CRÍTICO",
       custody: "Cofre de Contenção, Base Taj Mahal",
-      summary: "Tinta de origem paranormal distribuída por empresa de fachada ligada à Iluminatti. O contato prolongado induz colapsos emocionais e alimenta a entidade conhecida como Corpo do Sentir. Amostras recolhidas permanecem sob análise.",
+      summary: "Tinta de origem paranormal distribuída por empresa de fachada cujos responsáveis ainda não foram identificados. O contato prolongado induz colapsos emocionais e alimenta a entidade conhecida como Corpo do Sentir. Amostras recolhidas permanecem sob análise.",
       linked: "EXC-OP-0741"
     },
     {
@@ -366,7 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
       risk: "MODERADO",
       custody: "Setor de Inteligência",
       summary: "Documentação contábil e de embarque da empresa de fachada, recuperada durante a investigação. Indica rotas de distribuição do pigmento e possíveis intermediários. Autenticidade parcialmente confirmada.",
-      linked: "EXC-DOS-0009"
+      linked: "EXC-DOS-0008"
     },
     {
       code: "EXC-ART-0005",
@@ -556,8 +548,8 @@ document.addEventListener("DOMContentLoaded", function () {
       date: "02/09",
       seal: "RESTRITO",
       status: "EM ANÁLISE",
-      summary: "Levantamento das movimentações da empresa identificada na cadeia de distribuição do pigmento. A estrutura societária indica empresa de fachada, com rotas de importação pouco usuais. Qualquer vínculo com organizações hostis permanece sem confirmação oficial.",
-      linked: "EXC-DOS-0009"
+      summary: "Levantamento das movimentações da empresa identificada na cadeia de distribuição do pigmento. A estrutura societária indica empresa de fachada, com rotas de importação pouco usuais. Os responsáveis pela empresa e a origem do capital permanecem desconhecidos.",
+      linked: "EXC-DOS-0008"
     },
     {
       code: "EXC-REL-0009",
@@ -735,17 +727,6 @@ document.addEventListener("DOMContentLoaded", function () {
     },
     {
       code: "EXC-HIS-0012",
-      title: "Identificação da Iluminatti como Ameaça Organizada",
-      era: "ERA MODERNA",
-      period: "Século XX (datação incerta)",
-      location: "Múltiplas localidades",
-      seal: "CONFIDENCIAL",
-      status: "PARCIAL",
-      summary: "Primeiro documento que trata a Iluminatti como organização coordenada, e não como casos isolados. O texto descreve uma estrutura internacional com objetivos de alcance global. A autenticidade de parte das fontes ainda é discutida.",
-      linked: "EXC-DOS-0008"
-    },
-    {
-      code: "EXC-HIS-0013",
       title: "Operação Maré Alta: Dados Arquivados",
       era: "ERA MODERNA",
       period: "Ciclo anterior ao atual",
