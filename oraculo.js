@@ -176,11 +176,11 @@ document.addEventListener("DOMContentLoaded", function () {
     {
       code: "EXC-INC-0804",
       title: "Avistamentos na Costa Leste",
-      status: "ESCALONADO",
+      status: "ENCERRADO",
       threatLevel: "MÉDIA",
       location: "Litoral da Flórida, Estados Unidos",
       date: "19/03",
-      summary: "Pescadores e banhistas relataram criatura marinha de grande porte com comportamento anômalo. O padrão recorrente de ataques levou à abertura de operação formal.",
+      summary: "Pescadores e banhistas relataram criatura marinha de grande porte com comportamento anômalo. O padrão recorrente de ataques levou à abertura de operação formal, já concluída. Caso encerrado.",
       relatedMission: "Maré Alta (EXC-OP-0319)",
       archived: true
     },
@@ -1609,7 +1609,12 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-    const markers = incidents.map(function (incident) {
+    const closedStatuses = ["ENCERRADO", "CONTIDO", "ARQUIVADO", "DESCARTADO"];
+    const activeIncidents = incidents.filter(function (incident) {
+      return closedStatuses.indexOf(incident.status) === -1;
+    });
+
+    const markers = activeIncidents.map(function (incident) {
       const pos = incidentCoords[incident.code];
       if (!pos) { return ""; }
       const x = ((pos.lon + 180) / 360) * width;
@@ -1628,7 +1633,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <section class="database-panel map-panel">
         <div class="panel-header">
           <h2>Mapa Global de Incidentes</h2>
-          <span>VIGILÂNCIA EM TEMPO REAL</span>
+          <span>VIGILÂNCIA EM TEMPO REAL // ${activeIncidents.length} ATIVOS</span>
         </div>
 
         <div class="map-wrap" id="incidentMap" data-w="${width}" data-h="${height}">
@@ -1644,7 +1649,6 @@ document.addEventListener("DOMContentLoaded", function () {
           <span><i class="lg lg-escalated"></i>ESCALONADO</span>
           <span><i class="lg lg-pending"></i>AGUARDANDO CLASSIFICAÇÃO</span>
           <span><i class="lg lg-watch"></i>EM ANÁLISE / MONITORAMENTO</span>
-          <span><i class="lg lg-closed"></i>ENCERRADO / CONTIDO</span>
           <span><i class="lg lg-approx"></i>LOCALIZAÇÃO ESTIMADA</span>
         </div>
       </section>
