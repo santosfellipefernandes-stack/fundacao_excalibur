@@ -470,6 +470,163 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
+  const reports = [
+    {
+      code: "EXC-REL-0001",
+      title: "Relatório de Campo: Residência Abandonada, Minas Gerais",
+      type: "CAMPO",
+      author: "Equipe de Resposta Inicial",
+      date: "10/02",
+      seal: "RESERVADO",
+      status: "ARQUIVADO",
+      summary: "Vistoria realizada em imóvel desocupado após reclamações recorrentes de ruídos e vultos. A presença de entidade não catalogada foi confirmada e o local foi tratado com procedimento padrão de neutralização. Recomenda-se observação periódica do imóvel pelos próximos ciclos.",
+      linked: "EXC-INC-0001"
+    },
+    {
+      code: "EXC-REL-0002",
+      title: "Relatório Final: Operação Maré Alta",
+      type: "CAMPO",
+      author: "Divisão de Operações Costeiras",
+      date: "25/03",
+      seal: "RESERVADO",
+      status: "ARQUIVADO",
+      summary: "Encerramento da operação conduzida no litoral da Costa Leste. A criatura de comportamento predatório anômalo foi contida e os avistamentos cessaram desde então. Todo o material de campo foi catalogado e transferido ao arquivo, com acesso liberado a agentes autorizados.",
+      linked: "EXC-OP-0319"
+    },
+    {
+      code: "EXC-REL-0003",
+      title: "Relatório Preliminar: Operação Vernissage",
+      type: "CAMPO",
+      author: "Isabella Ramos (Equipe Taj Mahal)",
+      date: "04/05",
+      seal: "CONFIDENCIAL",
+      status: "EM REVISÃO",
+      summary: "Primeiro balanço da operação em San Francisco. Os episódios de colapso emocional apresentam correlação direta com contato prolongado com o material pigmentado exposto em galeria. A origem do pigmento permanece indeterminada e a equipe segue mapeando os indivíduos afetados.",
+      linked: "EXC-OP-0741"
+    },
+    {
+      code: "EXC-REL-0004",
+      title: "Vistoria Técnica: Estação de Rádio Desativada",
+      type: "CAMPO",
+      author: "Equipe de Reconhecimento",
+      date: "29/01",
+      seal: "OSTENSIVO",
+      status: "ARQUIVADO",
+      summary: "Inspeção de estação desativada onde foram relatadas transmissões sem fonte aparente. O equipamento restante apresentava deterioração compatível com falha elétrica residual e nenhuma atividade paranormal foi detectada. Ocorrência classificada como descartada.",
+      linked: "EXC-INC-0004"
+    },
+    {
+      code: "EXC-REL-0005",
+      title: "Relatório de Campo: Propriedade Rural, Região Não Divulgada",
+      type: "CAMPO",
+      author: "Equipe de Reconhecimento",
+      date: "17/06",
+      seal: "RESERVADO",
+      status: "RECEBIDO",
+      summary: "Coleta inicial de amostras e registro fotográfico após mortandade incomum de animais de criação. Não há conclusão sobre a causa e o caso aguarda classificação formal. Recomenda-se segunda visita com apoio do setor de análise.",
+      linked: "EXC-INC-0005"
+    },
+    {
+      code: "EXC-REL-0006",
+      title: "Análise Laboratorial: Pigmento Recolhido",
+      type: "ANÁLISE",
+      author: "Departamento de Análise de Materiais",
+      date: "08/05",
+      seal: "CONFIDENCIAL",
+      status: "EM REVISÃO",
+      summary: "Exame das amostras recolhidas durante a Operação Vernissage. A composição não corresponde a nenhum pigmento comercial conhecido e apresenta reação anômala à presença humana. A exposição prolongada é considerada risco elevado até que novos testes sejam concluídos.",
+      linked: "EXC-ART-0001"
+    },
+    {
+      code: "EXC-REL-0007",
+      title: "Perfil Preliminar: Corpo do Sentir",
+      type: "ANÁLISE",
+      author: "Divisão de Estudo de Entidades",
+      date: "12/05",
+      seal: "CONFIDENCIAL",
+      status: "EM ANÁLISE",
+      summary: "Entidade que se alimenta de energia emocional coletiva, associada ao material pigmentado de San Francisco. A extensão total da sua manifestação ainda não foi determinada. O perfil será revisado conforme novos dados de campo forem recebidos.",
+      linked: "EXC-DOS-0003"
+    },
+    {
+      code: "EXC-REL-0008",
+      title: "Rastreamento Financeiro: Chroma Importação e Pigmentos",
+      type: "ANÁLISE",
+      author: "Setor de Inteligência",
+      date: "02/09",
+      seal: "RESTRITO",
+      status: "EM ANÁLISE",
+      summary: "Levantamento das movimentações da empresa identificada na cadeia de distribuição do pigmento. A estrutura societária indica empresa de fachada, com rotas de importação pouco usuais. Qualquer vínculo com organizações hostis permanece sem confirmação oficial.",
+      linked: "EXC-DOS-0009"
+    },
+    {
+      code: "EXC-REL-0009",
+      title: "Estudo de Padrão: Marca Ritual Recorrente",
+      type: "ANÁLISE",
+      author: "Setor de Inteligência",
+      date: "20/05",
+      seal: "RESTRITO",
+      status: "EM ANÁLISE",
+      summary: "Comparação do registro fotográfico de uma marca ritual observada em cenas de operações distintas. A repetição do padrão sugere assinatura comum, mas o significado e a origem permanecem desconhecidos. O estudo continua em aberto.",
+      linked: "EXC-ART-0002"
+    },
+    {
+      code: "EXC-REL-0010",
+      title: "Análise de Sinal: Torre de Transmissão Regional",
+      type: "ANÁLISE",
+      author: "Divisão Técnica",
+      date: "11/08",
+      seal: "OSTENSIVO",
+      status: "ARQUIVADO",
+      summary: "Medição da interferência eletromagnética registrada em torre de transmissão. A fonte foi isolada e o fenômeno encontra-se contido, sem risco residual para a infraestrutura vizinha. Monitoramento rotineiro mantido.",
+      linked: "EXC-INC-0008"
+    },
+    {
+      code: "EXC-REL-0011",
+      title: "Revisão Trimestral da Membrana",
+      type: "COMUNICADO",
+      author: "Conselho de Monitoramento",
+      date: "01/10",
+      seal: "OSTENSIVO",
+      status: "PUBLICADO",
+      summary: "A Membrana permanece estável no período avaliado, sem rupturas registradas. O aumento de atividade em múltiplas regiões segue acompanhado e não altera a classificação geral. Novas leituras serão divulgadas no próximo ciclo.",
+      linked: ""
+    },
+    {
+      code: "EXC-REL-0012",
+      title: "Comunicado: Protocolo de Contenção Atualizado",
+      type: "COMUNICADO",
+      author: "Comando",
+      date: "15/09",
+      seal: "RESERVADO",
+      status: "PUBLICADO",
+      summary: "Atualização do procedimento de aplicação e renovação dos selos de contenção Tipo-II. Equipes de campo devem conferir a validade dos selos a cada intervenção. O procedimento anterior fica suspenso a partir desta data.",
+      linked: "EXC-ART-0011"
+    },
+    {
+      code: "EXC-REL-0013",
+      title: "Aviso de Segurança: Tentativas de Acesso Externo",
+      type: "COMUNICADO",
+      author: "Segurança da Informação",
+      date: "22/10",
+      seal: "OSTENSIVO",
+      status: "PUBLICADO",
+      summary: "Foram bloqueadas diversas tentativas de acesso externo à Rede Avalon. Nenhum dado foi comprometido e o Canal Excalibur segue seguro. Agentes devem evitar compartilhar credenciais e relatar qualquer comportamento incomum nos terminais.",
+      linked: ""
+    },
+    {
+      code: "EXC-REL-0014",
+      title: "Escala de Equipes e Cobertura Regional",
+      type: "COMUNICADO",
+      author: "Coordenação Operacional",
+      date: "28/10",
+      seal: "RESERVADO",
+      status: "PUBLICADO",
+      summary: "A Equipe Alpha segue em operação e a Equipe Delta mantém investigação ativa. O Suporte Remoto permanece disponível para todas as frentes. Pedidos de reforço devem ser encaminhados pela coordenação.",
+      linked: ""
+    }
+  ];
+
   const agents = [
   {
     code: "EXC-0204",
@@ -926,6 +1083,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const incidentsBtn = document.getElementById("incidentsBtn");
   const dossiersBtn = document.getElementById("dossiersBtn");
   const artifactsBtn = document.getElementById("artifactsBtn");
+  const reportsBtn = document.getElementById("reportsBtn");
   const agentsBtn = document.getElementById("agentsBtn");
   const menuButtons = document.querySelectorAll(".menu-button");
 
@@ -941,6 +1099,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const artifactModal = document.getElementById("artifactModal");
   const closeArtifactModal = document.getElementById("closeArtifactModal");
 
+  const reportModal = document.getElementById("reportModal");
+  const closeReportModal = document.getElementById("closeReportModal");
+
   const agentModal = document.getElementById("agentModal");
   const closeAgentModal = document.getElementById("closeAgentModal");
 
@@ -949,6 +1110,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let activeArtifactCategory = "EVIDÊNCIA";
   let activeArtifactPage = 1;
   const artifactsPerPage = 4;
+  let activeReportType = "CAMPO";
+  let activeReportPage = 1;
+  const reportsPerPage = 4;
   
   contentArea.querySelector(".data-grid").insertAdjacentHTML("afterend", buildIncidentMapPanel());
 
@@ -1381,6 +1545,119 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function renderReportsSection() {
+    const types = [
+      { key: "CAMPO", label: "RELATÓRIOS DE CAMPO" },
+      { key: "ANÁLISE", label: "ANÁLISES" },
+      { key: "COMUNICADO", label: "COMUNICADOS" }
+    ];
+
+    const tabs = types.map(function (t) {
+      const activeClass = t.key === activeReportType ? " active" : "";
+      return `<button class="subtab-button${activeClass}" data-rtype="${t.key}">${t.label}</button>`;
+    }).join("");
+
+    const filtered = reports.filter(function (report) {
+      return report.type === activeReportType;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / reportsPerPage));
+    if (activeReportPage > totalPages) { activeReportPage = totalPages; }
+    if (activeReportPage < 1) { activeReportPage = 1; }
+
+    const start = (activeReportPage - 1) * reportsPerPage;
+    const pageItems = filtered.slice(start, start + reportsPerPage);
+
+    const rows = pageItems.map(function (report) {
+      return `
+        <tr class="clickable-row" data-code="${report.code}">
+          <td>${report.code}</td>
+          <td>${report.title}</td>
+          <td>${report.seal}</td>
+          <td>${report.status}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const pagination = totalPages > 1 ? `
+      <div class="pagination-row">
+        <button class="subtab-button report-prev"${activeReportPage === 1 ? " disabled" : ""}>&lt; ANTERIOR</button>
+        <span class="page-indicator">PÁGINA ${activeReportPage} / ${totalPages}</span>
+        <button class="subtab-button report-next"${activeReportPage === totalPages ? " disabled" : ""}>PRÓXIMA &gt;</button>
+      </div>
+    ` : "";
+
+    contentArea.innerHTML = `
+      <section class="database-panel">
+        <div class="panel-header">
+          <h2>RELATÓRIOS REGISTRADOS</h2>
+          <span>EXCALIBUR REPORT ARCHIVE</span>
+        </div>
+        <div class="subtab-row">
+          ${tabs}
+        </div>
+        <div class="table-scroll">
+          <table class="mission-table">
+            <thead><tr><th>CÓDIGO</th><th>DESIGNAÇÃO</th><th>SIGILO</th><th>STATUS</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        ${pagination}
+      </section>
+    `;
+
+    document.querySelectorAll(".subtab-button[data-rtype]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        activeReportType = button.getAttribute("data-rtype");
+        activeReportPage = 1;
+        renderReportsSection();
+      });
+    });
+
+    const prevBtn = document.querySelector(".report-prev");
+    const nextBtn = document.querySelector(".report-next");
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        activeReportPage -= 1;
+        renderReportsSection();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        activeReportPage += 1;
+        renderReportsSection();
+      });
+    }
+
+    document.querySelectorAll(".clickable-row").forEach(function (row) {
+      row.addEventListener("click", function () {
+        const code = row.getAttribute("data-code");
+        const report = reports.find(function (item) { return item.code === code; });
+        if (report) { openReportModal(report); }
+      });
+    });
+  }
+
+  function openReportModal(report) {
+    document.getElementById("modalReportCode").textContent = report.code;
+    document.getElementById("modalReportName").textContent = report.title;
+    document.getElementById("modalReportType").textContent = report.type;
+    document.getElementById("modalReportAuthor").textContent = report.author || "NÃO DISPONÍVEL";
+    document.getElementById("modalReportDate").textContent = report.date || "NÃO DISPONÍVEL";
+    document.getElementById("modalReportSeal").textContent = report.seal || "INDETERMINADO";
+    document.getElementById("modalReportStatus").textContent = report.status;
+    document.getElementById("modalReportSummary").textContent = report.summary || "Sem conteúdo disponível.";
+    const linkedItems = report.linked ? [report.linked] : [];
+    renderList("modalReportLinked", linkedItems, "Nenhum vínculo registrado.");
+    reportModal.classList.add("active");
+  }
+
+  function closeReportDetails() {
+    reportModal.classList.remove("active");
+  }
+
   function renderList(containerId, items, emptyText) {
     const container = document.getElementById(containerId);
     container.innerHTML = "";
@@ -1687,6 +1964,13 @@ artifactsBtn.addEventListener("click", function () {
   renderArtifactsSection();
 });
 
+reportsBtn.addEventListener("click", function () {
+  setActiveButton(reportsBtn);
+  activeReportType = "CAMPO";
+  activeReportPage = 1;
+  renderReportsSection();
+});
+
 agentsBtn.addEventListener("click", function () {
   setActiveButton(agentsBtn);
 
@@ -1767,6 +2051,14 @@ closeArtifactModal.addEventListener("click", closeArtifactDetails);
 artifactModal.addEventListener("click", function (event) {
   if (event.target === artifactModal) {
     closeArtifactDetails();
+  }
+});
+
+closeReportModal.addEventListener("click", closeReportDetails);
+
+reportModal.addEventListener("click", function (event) {
+  if (event.target === reportModal) {
+    closeReportDetails();
   }
 });
 

@@ -1124,3 +1124,7 @@ h1 {
     animation: none;
   }
 }
+
+.mission-table td:first-child {
+  white-space: nowrap;
+}
