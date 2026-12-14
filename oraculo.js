@@ -151,20 +151,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const worldMapConfig = { cell: 7, top: 84, span: 142, cols: 144, rows: 57 };
 
   const incidentCoords = {
-    "EXC-INC-0001": { lat: -18.6, lon: -44.0, approx: false },
-    "EXC-INC-0002": { lat: 27.5, lon: -80.4, approx: false },
-    "EXC-INC-0003": { lat: 37.77, lon: -122.42, approx: false },
-    "EXC-INC-0004": { lat: 57.0, lon: 61.0, approx: true },
-    "EXC-INC-0005": { lat: -35.0, lon: -62.0, approx: true },
-    "EXC-INC-0006": { lat: 51.5, lon: -0.12, approx: true },
-    "EXC-INC-0007": { lat: -26.0, lon: -12.0, approx: true },
-    "EXC-INC-0008": { lat: 46.0, lon: 25.0, approx: true },
-    "EXC-INC-0009": { lat: 47.4, lon: 8.5, approx: true }
+    "EXC-INC-0803": { lat: -18.6, lon: -44.0, approx: false },
+    "EXC-INC-0804": { lat: 27.5, lon: -80.4, approx: false },
+    "EXC-INC-0805": { lat: 37.77, lon: -122.42, approx: false },
+    "EXC-INC-0806": { lat: 57.0, lon: 61.0, approx: true },
+    "EXC-INC-0807": { lat: -35.0, lon: -62.0, approx: true },
+    "EXC-INC-0808": { lat: 51.5, lon: -0.12, approx: true },
+    "EXC-INC-0809": { lat: -26.0, lon: -12.0, approx: true },
+    "EXC-INC-0810": { lat: 46.0, lon: 25.0, approx: true },
+    "EXC-INC-0811": { lat: 47.4, lon: 8.5, approx: true }
   };
 
   const incidents = [
     {
-      code: "EXC-INC-0001",
+      code: "EXC-INC-0803",
       title: "Residência Abandonada, Minas Gerais",
       status: "ENCERRADO",
       threatLevel: "CONTIDA",
@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", function () {
       archived: true
     },
     {
-      code: "EXC-INC-0002",
+      code: "EXC-INC-0804",
       title: "Avistamentos na Costa Leste",
       status: "ESCALONADO",
       threatLevel: "MÉDIA",
@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
       archived: true
     },
     {
-      code: "EXC-INC-0003",
+      code: "EXC-INC-0805",
       title: "Colapsos Emocionais Associados a Pigmento",
       status: "ESCALONADO",
       threatLevel: "ALTA",
@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", function () {
       archived: true
     },
     {
-      code: "EXC-INC-0004",
+      code: "EXC-INC-0806",
       title: "Transmissões Anômalas em Rádio Desativada",
       status: "ENCERRADO",
       threatLevel: "DESCARTADA",
@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
       archived: true
     },
     {
-      code: "EXC-INC-0005",
+      code: "EXC-INC-0807",
       title: "Mortandade Animal em Propriedade Rural",
       status: "EM ANÁLISE",
       threatLevel: "INDETERMINADA",
@@ -215,7 +215,7 @@ document.addEventListener("DOMContentLoaded", function () {
       summary: "Produtor rural relatou morte súbita de parte do rebanho sem sinais de predação ou doença aparente. Amostras coletadas aguardam laudo do Scriptorium."
     },
     {
-      code: "EXC-INC-0006",
+      code: "EXC-INC-0808",
       title: "Figura Humanoide em Linha de Metrô",
       status: "AGUARDANDO CLASSIFICAÇÃO",
       threatLevel: "INDETERMINADA",
@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", function () {
       summary: "Passageiros relataram figura humanoide parada sobre os trilhos segundos antes da chegada de uma composição, sem registro em câmeras de segurança. Caso aguarda triagem."
     },
     {
-      code: "EXC-INC-0007",
+      code: "EXC-INC-0809",
       title: "Objeto Não Identificado em Naufrágio",
       status: "AGUARDANDO CLASSIFICAÇÃO",
       threatLevel: "INDETERMINADA",
@@ -233,7 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
       summary: "Equipe de resgate recuperou objeto de origem desconhecida durante operação de salvamento. Material foi isolado e aguarda análise."
     },
     {
-      code: "EXC-INC-0008",
+      code: "EXC-INC-0810",
       title: "Interferência Eletromagnética em Torre de Transmissão",
       status: "CONTIDO",
       threatLevel: "BAIXA",
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
       summary: "Picos de interferência eletromagnética sem causa técnica identificada afetaram comunicações locais. Fenômeno monitorado, sem expansão ou recorrência significativa."
     },
     {
-      code: "EXC-INC-0009",
+      code: "EXC-INC-0811",
       title: "Movimentação Suspeita de Empresa de Fachada",
       status: "EM MONITORAMENTO",
       threatLevel: "MÉDIA",
@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "ENTIDADE",
       status: "NEUTRALIZADA",
       summary: "Entidade não catalogada que ocupava uma residência desocupada em Minas Gerais, manifestando-se através de ruídos e vultos recorrentes. Neutralizada após intervenção de campo.",
-      linked: "EXC-INC-0001"
+      linked: "EXC-INC-0803"
     },
     {
       code: "EXC-DOS-0002",
@@ -291,7 +291,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "LOCAL",
       status: "MONITORADO",
       summary: "Imóvel desocupado onde foi registrada a primeira atividade confirmada da Fundação na região. Mantido sob observação periódica.",
-      linked: "EXC-INC-0001"
+      linked: "EXC-INC-0803"
     },
     {
       code: "EXC-DOS-0006",
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "ORGANIZAÇÃO",
       status: "EM INVESTIGAÇÃO",
       summary: "Empresa de fachada identificada na cadeia de distribuição do material pigmentado associado à operação Vernissage. Suspeita de vínculo com a Iluminatti ainda não confirmada oficialmente.",
-      linked: "EXC-INC-0009"
+      linked: "EXC-INC-0811"
     }
   ];
 
@@ -480,7 +480,7 @@ document.addEventListener("DOMContentLoaded", function () {
       seal: "RESERVADO",
       status: "ARQUIVADO",
       summary: "Vistoria realizada em imóvel desocupado após reclamações recorrentes de ruídos e vultos. A presença de entidade não catalogada foi confirmada e o local foi tratado com procedimento padrão de neutralização. Recomenda-se observação periódica do imóvel pelos próximos ciclos.",
-      linked: "EXC-INC-0001"
+      linked: "EXC-INC-0803"
     },
     {
       code: "EXC-REL-0002",
@@ -513,7 +513,7 @@ document.addEventListener("DOMContentLoaded", function () {
       seal: "OSTENSIVO",
       status: "ARQUIVADO",
       summary: "Inspeção de estação desativada onde foram relatadas transmissões sem fonte aparente. O equipamento restante apresentava deterioração compatível com falha elétrica residual e nenhuma atividade paranormal foi detectada. Ocorrência classificada como descartada.",
-      linked: "EXC-INC-0004"
+      linked: "EXC-INC-0806"
     },
     {
       code: "EXC-REL-0005",
@@ -524,7 +524,7 @@ document.addEventListener("DOMContentLoaded", function () {
       seal: "RESERVADO",
       status: "RECEBIDO",
       summary: "Coleta inicial de amostras e registro fotográfico após mortandade incomum de animais de criação. Não há conclusão sobre a causa e o caso aguarda classificação formal. Recomenda-se segunda visita com apoio do setor de análise.",
-      linked: "EXC-INC-0005"
+      linked: "EXC-INC-0807"
     },
     {
       code: "EXC-REL-0006",
@@ -579,7 +579,7 @@ document.addEventListener("DOMContentLoaded", function () {
       seal: "OSTENSIVO",
       status: "ARQUIVADO",
       summary: "Medição da interferência eletromagnética registrada em torre de transmissão. A fonte foi isolada e o fenômeno encontra-se contido, sem risco residual para a infraestrutura vizinha. Monitoramento rotineiro mantido.",
-      linked: "EXC-INC-0008"
+      linked: "EXC-INC-0810"
     },
     {
       code: "EXC-REL-0011",
