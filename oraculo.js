@@ -1366,6 +1366,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  function findLinkedMission(incident) {
+    if (!incident.relatedMission) { return null; }
+    const match = incident.relatedMission.match(/EXC-OP-\d{4}/);
+    if (!match) { return null; }
+    return missions.find(function (mission) { return mission.code === match[0]; }) || null;
+  }
+
   function openIncidentModal(incident) {
     document.getElementById("modalIncidentCode").textContent = incident.code;
     document.getElementById("modalIncidentName").textContent = incident.title;
@@ -1377,6 +1384,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const relatedItems = incident.relatedMission ? [incident.relatedMission] : [];
     renderList("modalIncidentRelated", relatedItems, "Nenhuma operação vinculada.");
+
+    const linkedMission = findLinkedMission(incident);
+    const teamBlock = document.getElementById("modalIncidentTeamBlock");
+
+    if (linkedMission) {
+      renderList("modalIncidentTeam", linkedMission.team, "Equipe não registrada.");
+      renderList("modalIncidentAgents", linkedMission.agents, "Agentes não registrados.");
+      teamBlock.style.display = "";
+    } else {
+      teamBlock.style.display = "none";
+    }
 
     incidentModal.classList.add("active");
   }
@@ -1672,7 +1690,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const x = Number(marker.getAttribute("data-x"));
         const y = Number(marker.getAttribute("data-y"));
         const left = Math.min(88, Math.max(12, (x / width) * 100));
-        tooltip.innerHTML = `<strong>${incident.code}</strong><br>${incident.title}<br><em>${incident.status}</em>`;
+        const mission = findLinkedMission(incident);
+        const teamLine = mission && mission.team && mission.team.length
+          ? `<br>EQUIPE: ${mission.team.join(", ")}`
+          : "";
+        tooltip.innerHTML = `<strong>${incident.code}</strong><br>${incident.title}<br><em>${incident.status}</em>${teamLine}`;
         tooltip.style.left = left + "%";
         tooltip.style.top = ((y / height) * 100) + "%";
         tooltip.classList.add("visible");
