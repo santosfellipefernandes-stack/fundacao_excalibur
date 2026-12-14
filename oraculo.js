@@ -627,6 +627,136 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ];
 
+  const history = [
+    {
+      code: "EXC-HIS-0001",
+      title: "██████████",
+      era: "ORIGENS",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0002",
+      title: "██████████",
+      era: "ORIGENS",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0003",
+      title: "██████████",
+      era: "ORIGENS",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0004",
+      title: "██████████",
+      era: "ORIGENS",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0005",
+      title: "██████████",
+      era: "CONSOLIDAÇÃO",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0006",
+      title: "██████████",
+      era: "CONSOLIDAÇÃO",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0007",
+      title: "██████████",
+      era: "CONSOLIDAÇÃO",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0008",
+      title: "██████████",
+      era: "CONSOLIDAÇÃO",
+      period: "████████",
+      seal: "RESTRITO",
+      status: "CLASSIFICADO",
+      restricted: true
+    },
+    {
+      code: "EXC-HIS-0009",
+      title: "Criação da Rede Avalon",
+      era: "ERA MODERNA",
+      period: "Final do Século XX",
+      location: "Instalações centrais",
+      seal: "OSTENSIVO",
+      status: "PRESERVADO",
+      summary: "Digitalização do acervo e criação da rede interna de comunicação segura entre as equipes. Marca a transição do arquivo físico para o sistema atual. A migração foi concluída sem perdas relevantes de dados.",
+      linked: ""
+    },
+    {
+      code: "EXC-HIS-0010",
+      title: "Substituição do Protocolo de Contenção Tipo-I",
+      era: "ERA MODERNA",
+      period: "Século XX",
+      location: "Todas as bases",
+      seal: "RESERVADO",
+      status: "PRESERVADO",
+      summary: "O protocolo de contenção original foi substituído após falhas registradas em operações de campo. O novo modelo, de selos Tipo-II, passou a ser o padrão da Fundação. O procedimento antigo foi retirado de uso.",
+      linked: "EXC-ART-0011"
+    },
+    {
+      code: "EXC-HIS-0011",
+      title: "Episódio de Instabilidade Histórica da Membrana",
+      era: "ERA MODERNA",
+      period: "Datação omitida",
+      location: "Informação omitida",
+      seal: "RESTRITO",
+      status: "LACRADO",
+      summary: "Registro sobre um período de instabilidade severa da Membrana, mencionado apenas em referências cruzadas. O conteúdo integral permanece lacrado e é acessível somente ao comando. Consulta exige autorização expressa.",
+      linked: ""
+    },
+    {
+      code: "EXC-HIS-0012",
+      title: "Identificação da Iluminatti como Ameaça Organizada",
+      era: "ERA MODERNA",
+      period: "Século XX (datação incerta)",
+      location: "Múltiplas localidades",
+      seal: "CONFIDENCIAL",
+      status: "PARCIAL",
+      summary: "Primeiro documento que trata a Iluminatti como organização coordenada, e não como casos isolados. O texto descreve uma estrutura internacional com objetivos de alcance global. A autenticidade de parte das fontes ainda é discutida.",
+      linked: "EXC-DOS-0008"
+    },
+    {
+      code: "EXC-HIS-0013",
+      title: "Operação Maré Alta: Dados Arquivados",
+      era: "ERA MODERNA",
+      period: "Ciclo anterior ao atual",
+      location: "Costa Leste dos Estados Unidos",
+      seal: "OSTENSIVO",
+      status: "PRESERVADO",
+      summary: "Material de campo, relatórios e amostras da operação encerrada no litoral, transferidos ao arquivo após a conclusão. É o registro mais recente a ter sido incorporado ao acervo histórico. Acesso liberado a agentes autorizados.",
+      linked: "EXC-OP-0319"
+    }
+  ];
+
   const agents = [
   {
     code: "EXC-0204",
@@ -1084,6 +1214,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const dossiersBtn = document.getElementById("dossiersBtn");
   const artifactsBtn = document.getElementById("artifactsBtn");
   const reportsBtn = document.getElementById("reportsBtn");
+  const historyBtn = document.getElementById("historyBtn");
   const agentsBtn = document.getElementById("agentsBtn");
   const menuButtons = document.querySelectorAll(".menu-button");
 
@@ -1102,6 +1233,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const reportModal = document.getElementById("reportModal");
   const closeReportModal = document.getElementById("closeReportModal");
 
+  const historyModal = document.getElementById("historyModal");
+  const closeHistoryModal = document.getElementById("closeHistoryModal");
+
   const agentModal = document.getElementById("agentModal");
   const closeAgentModal = document.getElementById("closeAgentModal");
 
@@ -1113,6 +1247,9 @@ document.addEventListener("DOMContentLoaded", function () {
   let activeReportType = "CAMPO";
   let activeReportPage = 1;
   const reportsPerPage = 4;
+  let activeHistoryEra = "ORIGENS";
+  let activeHistoryPage = 1;
+  const historyPerPage = 4;
   
   // ===== Estado da Membrana =====
   // Para mudar o estado do mundo, troque SOMENTE a linha abaixo por um destes:
@@ -1681,6 +1818,121 @@ document.addEventListener("DOMContentLoaded", function () {
     reportModal.classList.remove("active");
   }
 
+  function renderHistorySection() {
+    const eras = [
+      { key: "ORIGENS", label: "ORIGENS" },
+      { key: "CONSOLIDAÇÃO", label: "CONSOLIDAÇÃO" },
+      { key: "ERA MODERNA", label: "ERA MODERNA" }
+    ];
+
+    const tabs = eras.map(function (e) {
+      const activeClass = e.key === activeHistoryEra ? " active" : "";
+      return `<button class="subtab-button${activeClass}" data-era="${e.key}">${e.label}</button>`;
+    }).join("");
+
+    const filtered = history.filter(function (record) {
+      return record.era === activeHistoryEra;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / historyPerPage));
+    if (activeHistoryPage > totalPages) { activeHistoryPage = totalPages; }
+    if (activeHistoryPage < 1) { activeHistoryPage = 1; }
+
+    const start = (activeHistoryPage - 1) * historyPerPage;
+    const pageItems = filtered.slice(start, start + historyPerPage);
+
+    const rows = pageItems.map(function (record) {
+      const rowClass = record.restricted ? "locked-row" : "clickable-row";
+
+      return `
+        <tr class="${rowClass}" data-code="${record.code}">
+          <td>${record.code}</td>
+          <td>${record.title}</td>
+          <td>${record.period}</td>
+          <td>${record.status}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const pagination = totalPages > 1 ? `
+      <div class="pagination-row">
+        <button class="subtab-button history-prev"${activeHistoryPage === 1 ? " disabled" : ""}>&lt; ANTERIOR</button>
+        <span class="page-indicator">PÁGINA ${activeHistoryPage} / ${totalPages}</span>
+        <button class="subtab-button history-next"${activeHistoryPage === totalPages ? " disabled" : ""}>PRÓXIMA &gt;</button>
+      </div>
+    ` : "";
+
+    contentArea.innerHTML = `
+      <section class="database-panel">
+        <div class="panel-header">
+          <h2>ARQUIVO HISTÓRICO</h2>
+          <span>EXCALIBUR CENTRAL ARCHIVE</span>
+        </div>
+        <div class="subtab-row">
+          ${tabs}
+        </div>
+        <div class="table-scroll">
+          <table class="mission-table">
+            <thead><tr><th>CÓDIGO</th><th>DESIGNAÇÃO</th><th>PERÍODO</th><th>REGISTRO</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        ${pagination}
+      </section>
+    `;
+
+    document.querySelectorAll(".subtab-button[data-era]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        activeHistoryEra = button.getAttribute("data-era");
+        activeHistoryPage = 1;
+        renderHistorySection();
+      });
+    });
+
+    const prevBtn = document.querySelector(".history-prev");
+    const nextBtn = document.querySelector(".history-next");
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        activeHistoryPage -= 1;
+        renderHistorySection();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        activeHistoryPage += 1;
+        renderHistorySection();
+      });
+    }
+
+    document.querySelectorAll(".clickable-row").forEach(function (row) {
+      row.addEventListener("click", function () {
+        const code = row.getAttribute("data-code");
+        const record = history.find(function (item) { return item.code === code; });
+        if (record) { openHistoryModal(record); }
+      });
+    });
+  }
+
+  function openHistoryModal(record) {
+    document.getElementById("modalHistoryCode").textContent = record.code;
+    document.getElementById("modalHistoryName").textContent = record.title;
+    document.getElementById("modalHistoryEra").textContent = record.era;
+    document.getElementById("modalHistoryPeriod").textContent = record.period || "NÃO DISPONÍVEL";
+    document.getElementById("modalHistoryLocation").textContent = record.location || "NÃO DISPONÍVEL";
+    document.getElementById("modalHistorySeal").textContent = record.seal || "INDETERMINADO";
+    document.getElementById("modalHistoryStatus").textContent = record.status;
+    document.getElementById("modalHistorySummary").textContent = record.summary || "Sem conteúdo disponível.";
+    const linkedItems = record.linked ? [record.linked] : [];
+    renderList("modalHistoryLinked", linkedItems, "Nenhum vínculo registrado.");
+    historyModal.classList.add("active");
+  }
+
+  function closeHistoryDetails() {
+    historyModal.classList.remove("active");
+  }
+
   function renderList(containerId, items, emptyText) {
     const container = document.getElementById(containerId);
     container.innerHTML = "";
@@ -1994,6 +2246,13 @@ reportsBtn.addEventListener("click", function () {
   renderReportsSection();
 });
 
+historyBtn.addEventListener("click", function () {
+  setActiveButton(historyBtn);
+  activeHistoryEra = "ORIGENS";
+  activeHistoryPage = 1;
+  renderHistorySection();
+});
+
 agentsBtn.addEventListener("click", function () {
   setActiveButton(agentsBtn);
 
@@ -2082,6 +2341,14 @@ closeReportModal.addEventListener("click", closeReportDetails);
 reportModal.addEventListener("click", function (event) {
   if (event.target === reportModal) {
     closeReportDetails();
+  }
+});
+
+closeHistoryModal.addEventListener("click", closeHistoryDetails);
+
+historyModal.addEventListener("click", function (event) {
+  if (event.target === historyModal) {
+    closeHistoryDetails();
   }
 });
 

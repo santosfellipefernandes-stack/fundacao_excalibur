@@ -37,7 +37,7 @@
         <button class="menu-button" id="artifactsBtn">ARTEFATOS</button>
         <button class="menu-button" id="agentsBtn">AGENTES</button>
         <button class="menu-button" id="reportsBtn">RELATÓRIOS</button>
-        <button class="menu-button">ARQUIVO HISTÓRICO</button>
+        <button class="menu-button" id="historyBtn">ARQUIVO HISTÓRICO</button>
         <button class="menu-button locked">RESTRITO</button>
       </aside>
 
@@ -283,6 +283,36 @@
 
         <h3>Vínculo Registrado</h3>
         <div id="modalReportLinked"></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="modal-overlay" id="historyModal">
+    <div class="mission-modal">
+
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" id="modalHistoryCode">EXC-HIS-0000</p>
+          <h2 id="modalHistoryName">REGISTRO HISTÓRICO</h2>
+        </div>
+
+        <button class="modal-close" id="closeHistoryModal">FECHAR</button>
+      </div>
+
+      <div class="modal-content">
+        <p><strong>Era:</strong> <span id="modalHistoryEra"></span></p>
+        <p><strong>Período:</strong> <span id="modalHistoryPeriod"></span></p>
+        <p><strong>Local:</strong> <span id="modalHistoryLocation"></span></p>
+        <p><strong>Classificação de Sigilo:</strong> <span id="modalHistorySeal"></span></p>
+        <p><strong>Integridade do Registro:</strong> <span id="modalHistoryStatus"></span></p>
+
+        <hr>
+
+        <h3>Conteúdo</h3>
+        <p id="modalHistorySummary"></p>
+
+        <h3>Vínculo Registrado</h3>
+        <div id="modalHistoryLinked"></div>
       </div>
 
     </div>
