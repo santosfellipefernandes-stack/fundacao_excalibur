@@ -1128,3 +1128,49 @@ h1 {
 .mission-table td:first-child {
   white-space: nowrap;
 }
+
+/* ===== Estado da Membrana: a cor acompanha a gravidade ===== */
+.threat-box.membrane-box {
+  border-color: var(--membrane-color, #6fcf8e);
+  box-shadow: 0 0 14px var(--membrane-glow, rgba(111, 207, 142, 0.16)) inset;
+}
+
+.threat-box .membrane-text,
+.system-lines .membrane-text {
+  color: var(--membrane-color, #6fcf8e);
+}
+
+.membrane-stable {
+  --membrane-color: #6fcf8e;
+  --membrane-glow: rgba(111, 207, 142, 0.16);
+}
+
+.membrane-alert {
+  --membrane-color: #f0c46a;
+  --membrane-glow: rgba(240, 196, 106, 0.18);
+}
+
+.membrane-unstable {
+  --membrane-color: #ff8a3d;
+  --membrane-glow: rgba(255, 138, 61, 0.22);
+}
+
+.membrane-critical {
+  --membrane-color: #ff5f56;
+  --membrane-glow: rgba(255, 95, 86, 0.28);
+}
+
+.threat-box.membrane-critical {
+  animation: membraneCritical 1.6s ease-in-out infinite;
+}
+
+@keyframes membraneCritical {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 95, 86, 0.2) inset; }
+  50% { box-shadow: 0 0 26px rgba(255, 95, 86, 0.55) inset, 0 0 14px rgba(255, 95, 86, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .threat-box.membrane-critical {
+    animation: none;
+  }
+}

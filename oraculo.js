@@ -1114,6 +1114,29 @@ document.addEventListener("DOMContentLoaded", function () {
   let activeReportPage = 1;
   const reportsPerPage = 4;
   
+  // ===== Estado da Membrana =====
+  // Para mudar o estado do mundo, troque SOMENTE a linha abaixo por um destes:
+  // "ESTÁVEL" (verde) | "ALERTA" (amarelo) | "INSTÁVEL" (laranja) | "CRÍTICO" (vermelho, pulsando)
+  const membraneState = "ESTÁVEL";
+
+  const membraneLevels = {
+    "ESTÁVEL": "membrane-stable",
+    "ALERTA": "membrane-alert",
+    "INSTÁVEL": "membrane-unstable",
+    "CRÍTICO": "membrane-critical"
+  };
+
+  (function applyMembraneState() {
+    const levelClass = membraneLevels[membraneState] || "membrane-stable";
+    const label = membraneLevels[membraneState] ? membraneState : "ESTÁVEL";
+
+    contentArea.querySelectorAll(".membrane-box, .membrane-text").forEach(function (el) {
+      el.classList.remove("membrane-stable", "membrane-alert", "membrane-unstable", "membrane-critical");
+      el.classList.add(levelClass);
+      if (el.classList.contains("membrane-text")) { el.textContent = label; }
+    });
+  })();
+
   contentArea.querySelector(".data-grid").insertAdjacentHTML("afterend", buildIncidentMapPanel());
 
   const overviewContent = contentArea.innerHTML;
