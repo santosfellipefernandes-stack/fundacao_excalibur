@@ -1174,3 +1174,54 @@ h1 {
     animation: none;
   }
 }
+
+/* ===== Ajustes para celular ===== */
+.main-grid > * {
+  min-width: 0;
+}
+
+#content-area {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* tabelas largas rolam dentro do painel, e não a página inteira */
+.database-panel {
+  overflow-x: auto;
+}
+
+@media (max-width: 650px) {
+  /* menu vira uma faixa horizontal rolável, para o conteúdo aparecer logo */
+  .side-menu {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .menu-button {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .mission-table th,
+  .mission-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .mission-table th {
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+
+  /* área de toque maior nos marcadores do mapa */
+  .marker-hit {
+    r: 34px;
+  }
+}

@@ -1245,6 +1245,56 @@ document.addEventListener("DOMContentLoaded", function () {
   let activeHistoryPage = 1;
   const historyPerPage = 4;
   
+  // ===== Números do painel: calculados a partir dos dados =====
+  (function updateDashboardStats() {
+    const closedStatuses = ["ENCERRADO", "CONTIDO", "ARQUIVADO", "DESCARTADO"];
+    const activeIncidents = incidents.filter(function (incident) {
+      return closedStatuses.indexOf(incident.status) === -1;
+    });
+
+    const pending = activeIncidents.filter(function (incident) {
+      return incident.status === "AGUARDANDO CLASSIFICAÇÃO";
+    }).length;
+
+    const escalated = activeIncidents.filter(function (incident) {
+      return incident.status === "ESCALONADO";
+    }).length;
+
+    const activeMissions = missions.filter(function (mission) {
+      return mission.status !== "ARQUIVADA";
+    });
+
+    const fieldAgents = [];
+    activeMissions.forEach(function (mission) {
+      (mission.agents || []).forEach(function (name) {
+        if (fieldAgents.indexOf(name) === -1) { fieldAgents.push(name); }
+      });
+    });
+
+    const pad2 = function (n) { return String(n).padStart(2, "0"); };
+    const setStat = function (id, value) {
+      const el = document.getElementById(id);
+      if (el) { el.textContent = pad2(value); }
+    };
+
+    setStat("statAlerts", pending + escalated);
+    setStat("statIncidents", activeIncidents.length);
+    setStat("statOps", activeMissions.length);
+    setStat("statAgents", fieldAgents.length);
+
+    const words = ["Nenhum", "Um", "Dois", "Três", "Quatro", "Cinco"];
+    const alertEl = document.getElementById("alertPending");
+    if (alertEl) {
+      if (pending === 0) {
+        alertEl.textContent = "Nenhum incidente aguarda classificação.";
+      } else if (pending === 1) {
+        alertEl.textContent = "Um incidente aguarda classificação.";
+      } else {
+        alertEl.textContent = (words[pending] || String(pending)) + " incidentes aguardam classificação.";
+      }
+    }
+  })();
+
   // ===== Estado da Membrana =====
   // Para mudar o estado do mundo, troque SOMENTE a linha abaixo por um destes:
   // "ESTÁVEL" (verde) | "ALERTA" (amarelo) | "INSTÁVEL" (laranja) | "CRÍTICO" (vermelho, pulsando)
