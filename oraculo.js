@@ -64,6 +64,19 @@ document.addEventListener("DOMContentLoaded", function () {
       clickable: true,
       location: "Costa Leste dos Estados Unidos",
       summary: "Operação concluída. Dados movidos para arquivo histórico.",
+
+      team: [
+        "Equipe Taj Mahal"
+      ],
+
+      agents: [
+        "Alex Volkov",
+        "Ash",
+        "Clive Müller",
+        "Joana Vianey",
+        "Maurice M. Mahmoudi"
+      ],
+
       logs: [
         "Operação encerrada.",
         "Relatório final arquivado.",
@@ -478,7 +491,7 @@ document.addEventListener("DOMContentLoaded", function () {
       code: "EXC-REL-0002",
       title: "Relatório Final: Operação Maré Alta",
       type: "CAMPO",
-      author: "Divisão de Operações Costeiras",
+      author: "Equipe Taj Mahal",
       date: "25/03",
       seal: "RESERVADO",
       status: "ARQUIVADO",
